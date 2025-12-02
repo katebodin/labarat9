@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Company</title>
+    <link rel="stylesheet" href="reset.css"/>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+<section class="hero">
+    <div class="container">
+        <div class="logo">
+            <img src="img/logo.png" alt="logo">
+        </div>
+        <div class="hero-content">
+            <div class="hero-text animate__animated animate__bounceInLeft">
+                <h1 class="hero-tittle">С помощью нас <br> вы сможете создать то, о чем <br> <span class="hero-span">желаете!</span></h1>
+                <p class="hero-description">Наши возможности + опыт позволяет Вам достичь <br> огромного успеха. Мы верим в вас! И знаем это на <br> все 100%. Вас не остановить!</p>
+                <button class="cta-button">Узнать больше...</button>
+            </div>
+            <div class="hero-image">
+                <img src="img/header-img.png" alt="tel" class="animate__animated animate__heartBeat">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="forma">
+    <h2 class="forma-tittle">Форма заказа обратного звонка</h2>
+    <form action="#" method="post" class="form">
+        <p><input type="text" name="username" placeholder="Имя" required></p>
+        <p><input type="email" name="email" placeholder="Укажите свой E-mail" required></p>
+        <p><input type="tel" name="phone" placeholder="Телефон" required pattern="\+?\d{10,15}" title="Введите корректный номер телефона"></p>
+        <p><input type="text" name="topic" placeholder="Какая тема Вас интересует?" required></p>
+        <button class="send">Отправить вопрос!</button>
+    </form>
+</section>
+<section class="forma">
+    <h2 class="forma-tittle">Форма заказа продукта или услуги</h2>
+    <form action="#" method="post" class="form">
+        <p><input type="text" name="product" placeholder="Название продукта или услуги" required></p>
+        <p><input type="number" name="quantity" placeholder="Количество" min="1" required></p>
+        <p><input type="date" name="date" required></p>
+        <p><input type="url" name="link" placeholder="Ссылка на пример (опционально)"></p>
+        <button class="send">Отправить заказ</button>
+    </form>
+</section>
+
+<section class="fut-content">
+    <div class="fut">
+        <h3 class="footer">ⒸВсе на этом сайте защищено</h3>
+    </div>
+</section>
+
+<script>
+const orderForm = document.querySelectorAll('.form')[0];
+orderForm.addEventListener('submit', function(e) {
+    const product = orderForm.querySelector('input[name="product"]');
+    const quantity = orderForm.querySelector('input[name="quantity"]');
+    const date = orderForm.querySelector('input[name="date"]');
+    const link = orderForm.querySelector('input[name="link"]');
+
+    let isValid = true;
+
+    orderForm.querySelectorAll('.error-msg').forEach(el => el.remove());
+
+    function showError(input, message) {
+        const err = document.createElement('div');
+        err.className = 'error-msg';
+        err.style.color = 'red';
+        err.style.fontSize = '14px';
+        err.style.marginTop = '-10px';
+        err.style.marginBottom = '10px';
+        err.textContent = message;
+        input.parentNode.insertBefore(err, input.nextSibling);
+    }
+
+    if (product.value.trim().length < 3) {
+        isValid = false;
+        showError(product, 'Введите корректное название (минимум 3 символа).');
+    }
+
+    if (quantity.value <= 0) {
+        isValid = false;
+        showError(quantity, 'Количество должно быть больше 0.');
+    }
+
+    if (!date.value) {
+        isValid = false;
+        showError(date, 'Укажите дату.');
+    }
+
+    if (link.value && !/^https?:\/\/.+/.test(link.value)) {
+        isValid = false;
+        showError(link, 'Введите корректный URL (начинается с http/https).');
+    }
+
+    if (!isValid) e.preventDefault();
+});
+
+orderForm.addEventListener('submit', function(e) {
+    if (!isValid) return;
+    const dataMessage = `Заказ:
+Продукт: ${product.value}
+Количество: ${quantity.value}
+Дата: ${date.value}
+Ссылка: ${link.value || '—'}`;
+    alert(dataMessage);
+});
+
+orderForm.addEventListener('submit', function(e) {
+    const product = orderForm.querySelector('input[name="product"]');
+    const quantity = orderForm.querySelector('input[name="quantity"]');
+    const date = orderForm.querySelector('input[name="date"]');
+    const link = orderForm.querySelector('input[name="link"]');
+
+    let valid = true;
+    orderForm.querySelectorAll('.error-msg').forEach(el => el.remove());
+
+    function showError(input, msg) {
+        const err = document.createElement('div');
+        err.className = 'error-msg';
+        err.style.color = 'red';
+        err.style.fontSize = '14px';
+        err.style.marginTop = '-10px';
+        err.style.marginBottom = '10px';
+        err.textContent = msg;
+        input.after(err);
+    }
+
+    if (product.value.trim().length < 3) {
+        valid = false;
+        showError(product, 'Введите корректное название (минимум 3 символа).');
+    }
+
+    if (quantity.value <= 0) {
+        valid = false;
+        showError(quantity, 'Количество должно быть больше 0.');
+    }
+
+    if (!date.value) {
+        valid = false;
+        showError(date, 'Укажите дату.');
+    }
+
+    if (link.value && !/^https?:\/\/.+/.test(link.value)) {
+        valid = false;
+        showError(link, 'Введите корректный URL (начинается с http/https).');
+    }
+
+    if (!valid) {
+        e.preventDefault();
+        return;
+    }
+
+    e.preventDefault();
+    alert(`Заказ оформлен!
+
+Продукт: ${product.value}
+Количество: ${quantity.value}
+Дата: ${date.value}
+Ссылка: ${link.value || '—'}`);
+});
+
+orderForm.addEventListener('submit', function(e) {
+    const product = orderForm.querySelector('input[name="product"]');
+    const quantity = orderForm.querySelector('input[name="quantity"]');
+    const date = orderForm.querySelector('input[name="date"]');
+    const link = orderForm.querySelector('input[name="link"]');
+
+    let valid = true;
+    orderForm.querySelectorAll('.error-msg').forEach(el => el.remove());
+
+    function showError(input, msg) {
+        const err = document.createElement('div');
+        err.className = 'error-msg';
+        err.style.color = 'red';
+        err.style.fontSize = '14px';
+        err.style.marginTop = '-10px';
+        err.style.marginBottom = '10px';
+        err.textContent = msg;
+        input.after(err);
+    }
+
+    if (product.value.trim().length < 3) {
+        valid = false;
+        showError(product, 'Введите корректное название (минимум 3 символа).');
+    }
+
+    if (quantity.value <= 0) {
+        valid = false;
+        showError(quantity, 'Количество должно быть больше 0.');
+    }
+
+    if (!date.value) {
+        valid = false;
+        showError(date, 'Укажите дату.');
+    }
+
+    if (link.value && !/^https?:\/\/.+/.test(link.value)) {
+        valid = false;
+        showError(link, 'Введите корректный URL (начинается с http/https).');
+    }
+
+    if (!valid) {
+        e.preventDefault();
+        return;
+    }
+
+    e.preventDefault();
+    alert(`Заказ оформлен!
+
+Продукт: ${product.value}
+Количество: ${quantity.value}
+Дата: ${date.value}
+Ссылка: ${link.value || '—'}`);
+});
+
+// 1) Логотип — становится прозрачным при клике
+const logo = document.querySelector('.logo img');
+logo.addEventListener('click', () => {
+    logo.style.opacity = logo.style.opacity === '0.3' ? '1' : '0.3';
+});
+
+// 2) Заголовок hero — смещается вправо на 20px при наведении
+const heroTitle = document.querySelector('.hero-tittle');
+heroTitle.addEventListener('mouseenter', () => {
+    heroTitle.style.transform = 'translateX(20px)';
+    heroTitle.style.transition = '0.3s';
+});
+heroTitle.addEventListener('mouseleave', () => {
+    heroTitle.style.transform = 'translateX(0)';
+});
+
+</script>
+</body>
+</html>
